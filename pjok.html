@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz PJOK</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        h2 { margin-top: 30px; }
+        .question { margin-bottom: 15px; }
+        button { padding: 10px 15px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<h1>Quiz PJOK - Basket, Voli, Badminton</h1>
+
+<form id="quizForm">
+
+<div id="questions"></div>
+
+<button type="button" onclick="checkScore()">Cek Nilai</button>
+
+<h2 id="result"></h2>
+
+</form>
+
+<script>
+const questions = [
+{q:"1. Bola basket diciptakan tahun...",a:["1890","1891","1895","1900"],c:1},
+{q:"2. Teknik menggiring bola dalam basket disebut...",a:["Passing","Lay up","Dribbling","Smash"],c:2},
+{q:"3. Jumlah pemain inti basket dalam satu tim adalah...",a:["4","5","6","7"],c:1},
+{q:"4. Pelanggaran berjalan tanpa menggiring disebut...",a:["Foul","Traveling","Double dribble","Back court"],c:1},
+{q:"5. Pertandingan basket dibagi menjadi ... quarter.",a:["2","3","4","5"],c:2},
+{q:"6. Passing dari dada disebut...",a:["Bounce pass","Overhead pass","Chest pass","Drive pass"],c:2},
+{q:"7. Lay up biasanya dilakukan dari jarak...",a:["Jauh","Tengah","Dekat","Belakang"],c:2},
+{q:"8. Bola voli awalnya bernama...",a:["Volley ball","Net ball","Mintonette","Smash ball"],c:2},
+{q:"9. Jumlah pemain voli dalam satu tim adalah...",a:["5","6","7","8"],c:1},
+{q:"10. Maksimal sentuhan dalam voli sebelum dikirim adalah...",a:["2","3","4","5"],c:1},
+{q:"11. Pukulan awal dalam voli disebut...",a:["Smash","Block","Servis","Passing"],c:2},
+{q:"12. Smash dalam voli bertujuan untuk...",a:["Bertahan","Mengulur waktu","Mendapat poin","Mengganti pemain"],c:2},
+{q:"13. Block dilakukan untuk...",a:["Menerima servis","Menahan smash","Mengoper bola","Memulai set"],c:1},
+{q:"14. Sistem poin voli per set adalah...",a:["15","21","25","30"],c:2},
+{q:"15. Passing bawah biasanya untuk menerima...",a:["Servis","Wasit","Pelatih","Penonton"],c:0},
+{q:"16. Badminton berasal dari negara...",a:["China","India","Jepang","Korea"],c:0},
+{q:"17. Smash dalam badminton adalah pukulan...",a:["Pelan","Mendatar","Keras menukik","Melambung"],c:2},
+{q:"18. Pukulan tinggi jauh ke belakang disebut...",a:["Drive","Drop shot","Clear","Netting"],c:2},
+{q:"19. Netting dilakukan di area...",a:["Belakang","Samping","Tengah","Dekat net"],c:3},
+{q:"20. Sistem poin badminton per set adalah...",a:["15","21","25","30"],c:1},
+{q:"21. Dalam ganda badminton saat menyerang posisi...",a:["Kanan-kiri","Depan-belakang","Melingkar","Acak"],c:1},
+{q:"22. Footwork dalam badminton berarti...",a:["Teknik tangan","Langkah kaki","Servis bawah","Smash keras"],c:1},
+{q:"23. Double dribble terjadi ketika...",a:["Menggiring dua bola","Menggiring lagi setelah berhenti","Menendang bola","Menahan bola"],c:1},
+{q:"24. Foul dalam basket berarti...",a:["Kontak badan berlebihan","Poin tambahan","Waktu habis","Servis ulang"],c:0},
+{q:"25. Servis atas dalam voli dilakukan dari...",a:["Bawah pinggang","Atas kepala","Lantai","Net"],c:1},
+{q:"26. Drive dalam badminton adalah pukulan...",a:["Tinggi","Cepat mendatar","Pelan","Lambung tinggi"],c:1},
+{q:"27. Bounce pass dalam basket dilakukan dengan cara...",a:["Dipantulkan ke lantai","Dilempar tinggi","Diputar","Ditendang"],c:0},
+{q:"28. Back court violation termasuk pelanggaran pada...",a:["Voli","Badminton","Basket","Sepak bola"],c:2},
+{q:"29. Jump serve termasuk teknik dalam olahraga...",a:["Basket","Voli","Badminton","Futsal"],c:1},
+{q:"30. Badminton dimainkan dalam ... set (best of three).",a:["2","3","4","5"],c:1}
+];
+
+const container = document.getElementById("questions");
+
+questions.forEach((item,index)=>{
+    let div = document.createElement("div");
+    div.classList.add("question");
+    div.innerHTML = "<p>"+item.q+"</p>";
+    item.a.forEach((choice,i)=>{
+        div.innerHTML += `
+        <label>
+            <input type="radio" name="q${index}" value="${i}"> ${choice}
+        </label><br>`;
+    });
+    container.appendChild(div);
+});
+
+function checkScore(){
+    let score = 0;
+    questions.forEach((item,index)=>{
+        let answer = document.querySelector('input[name="q'+index+'"]:checked');
+        if(answer && parseInt(answer.value) === item.c){
+            score++;
+        }
+    });
+    document.getElementById("result").innerText = 
+        "Nilai kamu: " + score + " / 30";
+}
+</script>
+
+</body>
+</html>
